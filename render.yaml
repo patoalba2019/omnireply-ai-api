@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: omnireply-ai-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app
+    healthCheckPath: /health
+    envVars:
+      - key: REQUIRE_PAID_GATEWAY
+        value: "true"
+      - key: PAID_GATEWAY_SECRET_HASHES
+        value: "75ceb9fe2287ee3309dec77c46ed976a64d2450ca8e02578029e4812b3bdc216"
+      - key: MAX_CONTEXT_MESSAGES
+        value: "12"
+      - key: MAX_BATCH_SIZE
+        value: "25"
+      - key: DEFAULT_BUSINESS_NAME
+        value: "the business"
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: META_VERIFY_TOKEN
+        sync: false
