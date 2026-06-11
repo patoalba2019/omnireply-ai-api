@@ -24,9 +24,9 @@ RapidAPI or another marketplace.
 
 ## Access Model
 
-`/`, `/health` and `/openapi.json` are public for discovery and monitoring.
-Paid product endpoints use a gateway secret sent by RapidAPI or another
-marketplace:
+`/`, `/health` and `/openapi.json` expose only product, monitoring and
+documentation metadata. Reply generation and channel workflows require a
+gateway secret sent by RapidAPI or another paid marketplace:
 
 - `X-RapidAPI-Proxy-Secret`
 - `X-API-Gateway-Secret`
@@ -102,7 +102,7 @@ configures official Meta credentials.
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-REQUIRE_PAID_GATEWAY=false python server.py
+python server.py
 ```
 
 Run tests:
