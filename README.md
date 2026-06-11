@@ -6,7 +6,7 @@ Instagram, webchat, SMS and email workflows.
 It helps businesses answer common customer messages with consistent tone,
 language detection, intent classification, escalation flags, quick replies and
 safe handoff recommendations. It is designed as a paid API product for
-RapidAPI or another marketplace, not as a free public backend.
+RapidAPI or another marketplace.
 
 ## What It Does
 
@@ -20,18 +20,20 @@ RapidAPI or another marketplace, not as a free public backend.
 - Supports Meta webhook verification challenge for WhatsApp Business Platform.
 - Flags risky conversations for human handoff instead of over-answering.
 - Returns quick replies and recommended next actions.
-- Blocks direct commercial endpoints unless the paid gateway secret is present.
+- Protects commercial endpoints with marketplace gateway credentials.
 
 ## Access Model
 
-Only `/`, `/health` and `/openapi.json` are public. Paid product endpoints
-require a gateway secret sent by RapidAPI or another marketplace:
+`/`, `/health` and `/openapi.json` are public for discovery and monitoring.
+Paid product endpoints use a gateway secret sent by RapidAPI or another
+marketplace:
 
 - `X-RapidAPI-Proxy-Secret`
 - `X-API-Gateway-Secret`
 - `X-OmniReplyAI-Secret`
 
-Direct calls without the configured secret receive `402 Payment Required`.
+Production requests are designed to flow through authorized marketplace
+credentials.
 
 ## Important Channel Notes
 
@@ -40,9 +42,9 @@ customer's messaging accounts. Sending real outbound messages through WhatsApp,
 Messenger, Instagram or Telegram requires the buyer to configure their own
 official Meta or Telegram tokens.
 
-The backend does not commit tokens, cookies, API keys or account credentials.
-Webhook secrets should be configured as environment variables in the hosting
-provider.
+The backend keeps tokens, cookies, API keys and account credentials out of the
+repository. Webhook secrets should be configured as environment variables in the
+hosting provider.
 
 ## Endpoints
 
@@ -111,8 +113,8 @@ PYTHONPATH=. python3 -m unittest discover -s tests -v
 
 ## Render
 
-Use the included `render.yaml` Blueprint. The free plan is enough for the first
-deployment and product validation.
+Use the included `render.yaml` Blueprint. The default setup is lightweight and
+suited for initial deployment and product validation.
 
 The plaintext gateway secret generated for this workspace is stored outside the
 repository at:
@@ -121,7 +123,7 @@ repository at:
 ~/.config/patoapis/omnireply_ai_gateway_secret
 ```
 
-Do not publish that file. Configure RapidAPI to send the same value as
+Keep that file private. Configure RapidAPI to send the same value as
 `X-RapidAPI-Proxy-Secret`.
 
 ## Suggested RapidAPI Positioning
@@ -151,9 +153,8 @@ Use it for small-business support, appointment booking, ecommerce questions,
 sales qualification, FAQ automation, agency chat tools, CRM inboxes and AI
 assistant workflows.
 
-The API is paid-gateway protected. It does not expose a free direct backend
-endpoint, and real outbound WhatsApp/Meta/Telegram sending requires the buyer's
-own official channel credentials.
+The API is paid-gateway protected, and real outbound WhatsApp/Meta/Telegram
+sending uses the buyer's own official channel credentials.
 ```
 
 Recommended pricing:
@@ -163,7 +164,7 @@ Recommended pricing:
 - Business: USD 79.99/month, 75,000 requests
 - Agency: USD 199/month, 250,000 requests
 
-No free public data or free production tier.
+Production usage is positioned for paid marketplace access.
 
 ## Marketplace Tags
 
